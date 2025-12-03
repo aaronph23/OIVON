@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OIVON | Automatización con IA para tu Negocio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --negro: #000000;
+            --negro-oscuro: #0A0A0A;
+            --negro-claro: #1A1A1A;
+            --blanco: #FFFFFF;
+            --blanco-roto: #F5F5F5;
+            --dorado: #FFD700;
+            --dorado-oscuro: #B8860B;
+            --gradiente-dorado: linear-gradient(45deg, #FFD700, #FFEC8B);
+            --gradiente-fondo: linear-gradient(135deg, #000000 0%, #1A1A1A 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        body {
+            background: var(--negro);
+            color: var(--blanco);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* PARTICLES BACKGROUND */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* HEADER */
+        header {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: var(--gradiente-dorado);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--dorado);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--dorado);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+            margin-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--blanco), var(--dorado));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--blanco-roto);
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: var(--gradiente-dorado);
+            color: var(--negro);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--blanco);
+            border: 2px solid var(--dorado);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        }
+        
+        /* SECTIONS */
+        .section {
+            padding: 6rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        
+        .section-title span {
+            background: var(--gradiente-dorado);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--gradiente-dorado);
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+        
+        /* QUÉ ES OIVON */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .about-visual {
+            background: var(--negro-claro);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .node-animation {
+            width: 100%;
+            height: 300px;
+            position: relative;
+        }
+        
+        .node {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: var(--negro);
+            border: 2px solid var(--dorado);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+        
+        /* QUIÉNES SOMOS */
+        .team-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .team-member {
+            background: var(--negro-claro);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .team-member:hover {
+            border-color: var(--dorado);
+            transform: translateY(-10px);
+        }
+        
+        .team-member::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradiente-dorado);
+        }
+        
+        .member-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--negro);
+            border: 3px solid var(--dorado);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--dorado);
+        }
+        
+        .member-name {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--dorado);
+        }
+        
+        .member-role {
+            color: var(--blanco-roto);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* EJEMPLOS */
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .example-card {
+            background: var(--negro-claro);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .example-card:hover {
+            border-color: var(--dorado);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.1);
+        }
+        
+        .example-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dorado);
+        }
+        
+        /* CONTACTO */
+        .contact-container {
+            background: var(--negro-claro);
+            border-radius: 20px;
+            padding: 4rem;
+            text-align: center;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .contact-phone {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 2rem 0;
+            color: var(--dorado);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .contact-phone i {
+            font-size: 3rem;
+            color: #25D366;
+        }
+        
+        .contact-note {
+            color: var(--blanco-roto);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* FOOTER */
+        footer {
+            background: var(--negro-oscuro);
+            padding: 4rem 5% 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: var(--gradiente-dorado);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links h3 {
+            color: var(--dorado);
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: var(--blanco-roto);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--dorado);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--blanco-roto);
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .about-container,
+            .team-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 5%;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .section {
+                padding: 4rem 5%;
+            }
+            
+            .contact-container {
+                padding: 2rem;
+            }
+            
+            .contact-phone {
+                font-size: 1.8rem;
+                flex-direction: column;
+            }
+        }
+        
+        /* ANIMATIONS */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.6); }
+        }
+        
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        .glowing {
+            animation: glow 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-robot"></i>
+            OIVON
+        </div>
+        <nav class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#que-es">¿Qué es?</a>
+            <a href="#quienes-somos">Quiénes Somos</a>
+            <a href="#ejemplos">Ejemplos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1 class="hero-title">Automatiza tu negocio con IA</h1>
+            <p class="hero-subtitle">
+                Conecta todas tus herramientas y crea flujos de trabajo automáticos 
+                <span style="color: var(--dorado); font-weight: bold;">sin programación.</span>
+            </p>
+            <div class="cta-buttons">
+                <a href="#contacto" class="btn btn-primary">
+                    <i class="fab fa-whatsapp"></i>
+                    Contactar por WhatsApp
+                </a>
+                <a href="#ejemplos" class="btn btn-secondary">
+                    <i class="fas fa-play-circle"></i>
+                    Ver Demostración
+                </a>
+            </div>
+            <p style="margin-top: 2rem; color: var(--blanco-roto);">
+                Prueba gratuita • Sin compromiso • Soporte en español
+            </p>
+        </div>
+    </section>
+    
+    <!-- ¿Qué es OIVON? -->
+    <section class="section" id="que-es">
+        <h2 class="section-title">¿Qué es <span>OIVON</span>?</h2>
+        <div class="about-container">
+            <div>
+                <h3 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--dorado);">
+                    La revolución en automatización empresarial
+                </h3>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem; color: var(--blanco-roto);">
+                    Oivon es una plataforma de automatización empresarial con IA que conecta todas tus herramientas 
+                    y crea flujos de trabajo automáticos sin necesidad de programación.
+                </p>
+                <div style="background: rgba(255, 215, 0, 0.1); padding: 2rem; border-radius: 15px; border-left: 4px solid var(--dorado);">
+                    <h4 style="color: var(--dorado); margin-bottom: 1rem; font-size: 1.3rem;">
+                        <i class="fas fa-bolt"></i> Transforma tu negocio en 3 pasos:
+                    </h4>
+                    <ol style="padding-left: 1.5rem; color: var(--blanco-roto);">
+                        <li style="margin-bottom: 0.8rem;"><strong>Arrastra y suelta</strong> nodos como LEGO digital</li>
+                        <li style="margin-bottom: 0.8rem;"><strong>Conecta</strong> tus apps (200+ integraciones)</li>
+                        <li><strong>Configura</strong> y deja que la IA haga el trabajo automáticamente</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="about-visual floating">
+                <div class="node-animation">
+                    <div class="node" style="top: 50px; left: 50px;">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="node" style="top: 50px; right: 50px;">
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                    <div class="node" style="bottom: 50px; left: 100px;">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <div class="node" style="bottom: 50px; right: 100px;">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="node glowing" style="top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Quiénes Somos -->
+    <section class="section" id="quienes-somos" style="background: rgba(10, 10, 10, 0.7);">
+        <h2 class="section-title">Quiénes <span>Somos</span></h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; font-size: 1.2rem; color: var(--blanco-roto);">
+            Somos dos apasionados de la tecnología y la automatización, unidos por la visión de hacer 
+            la inteligencia artificial accesible para todas las empresas, sin importar su tamaño.
+        </p>
+        <div class="team-container">
+            <div class="team-member">
+                <div class="member-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3 class="member-name">Aarón</h3>
+                <p class="member-role">Co-Founder & Tech Lead</p>
+                <p style="color: var(--blanco-roto);">
+                    Especialista en IA y arquitectura de sistemas. Con más de 8 años de experiencia 
+                    en desarrollo de software empresarial y automatización.
+                </p>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3 class="member-name">Miguel</h3>
+                <p class="member-role">Co-Founder & Business Developer</p>
+                <p style="color: var(--blanco-roto);">
+                    Experto en transformación digital y procesos empresariales. Su enfoque está en 
+                    hacer la tecnología accesible y útil para el día a día de las empresas.
+                </p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: rgba(255, 215, 0, 0.05); border-radius: 15px;">
+            <h3 style="color: var(--dorado); margin-bottom: 1rem; font-size: 1.5rem;">
+                <i class="fas fa-handshake"></i> Nuestra Misión
+            </h3>
+            <p style="max-width: 800px; margin: 0 auto; color: var(--blanco-roto); font-size: 1.1rem;">
+                Creemos que la automatización no debería ser un lujo reservado para grandes corporaciones. 
+                Por eso hemos creado OIVON: para democratizar el acceso a la IA y ayudar a empresas 
+                de todos los tamaños a optimizar sus procesos, ahorrar tiempo y aumentar su productividad.
+            </p>
+        </div>
+    </section>
+    
+    <!-- Ejemplos -->
+    <section class="section" id="ejemplos">
+        <h2 class="section-title">¿Qué puedes <span>automatizar</span>?</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; font-size: 1.2rem; color: var(--blanco-roto);">
+            Ejemplos reales de cómo OIVON transforma procesos empresariales
+        </p>
+        <div class="examples-grid">
+            <div class="example-card">
+                <div class="example-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h3 style="color: var(--dorado); margin-bottom: 1rem;">Cliente Nuevo</h3>
+                <p style="color: var(--blanco-roto);">
+                    Cuando un cliente nuevo se añade a Google Sheets, automáticamente:
+                    • Recibe email de bienvenida
+                    • Se crea en el CRM
+                    • Se programa seguimiento
+                </p>
+            </div>
+            <div class="example-card">
+                <div class="example-icon">
+                    <i class="fas fa-envelope-open-text"></i>
+                </div>
+                <h3 style="color: var(--dorado); margin-bottom: 1rem;">Respuesta a Email</h3>
+                <p style="color: var(--blanco-roto);">
+                    Cuando respondes a un email importante:
+                    • Se agenda reunión en calendario
+                    • Se notifica al equipo
+                    • Se actualiza el CRM
+                </p>
+            </div>
+            <div class="example-card">
+                <div class="example-icon">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                </div>
+                <h3 style="color: var(--dorado); margin-bottom: 1rem;">Facturación</h3>
+                <p style="color: var(--blanco-roto);">
+                    Cuando recibes una factura:
+                    • IA extrae datos automáticamente
+                    • Se registra en contabilidad
+                    • Se notifica al departamento
+                </p>
+            </div>
+            <div class="example-card">
+                <div class="example-icon">
+                    <i class="fas fa-mouse-pointer"></i>
+                </div>
+                <h3 style="color: var(--dorado); margin-bottom: 1rem;">Lead en Web</h3>
+                <p style="color: var(--blanco-roto);">
+                    Cuando alguien se registra en tu web:
+                    • Se añade al CRM automáticamente
+                    • Recibe WhatsApp personalizado
+                    • Se notifica al comercial
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contacto -->
+    <section class="section" id="contacto" style="background: rgba(10, 10, 10, 0.7);">
+        <h2 class="section-title">¿Listo para <span>automatizar</span>?</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; font-size: 1.2rem; color: var(--blanco-roto);">
+            Habla directamente con los fundadores de OIVON. Estamos aquí para ayudarte a transformar tu negocio.
+        </p>
+        <div class="contact-container floating">
+            <i class="fas fa-comments" style="font-size: 4rem; color: var(--dorado); margin-bottom: 1.5rem;"></i>
+            <h3 style="font-size: 2rem; margin-bottom: 1rem; color: var(--blanco);">
+                Habla con Aarón y Miguel
+            </h3>
+            <p style="color: var(--blanco-roto); margin-bottom: 2rem; font-size: 1.1rem;">
+                Agenda una demostración personalizada o resuelve tus dudas directamente
+            </p>
+            <div class="contact-phone">
+                <i class="fab fa-whatsapp"></i>
+                <span>606 54 27 61</span>
+            </div>
+            <a href="https://wa.me/34606542761?text=Hola%20OIVON,%20me%20interesa%20saber%20más%20sobre%20la%20automatización%20con%20IA" 
+               class="btn btn-primary" style="margin-top: 1.5rem; font-size: 1.2rem; padding: 1.2rem 3rem;">
+                <i class="fab fa-whatsapp"></i>
+                Enviar WhatsApp Ahora
+            </a>
+            <p class="contact-note" style="margin-top: 2rem;">
+                <i class="fas fa-clock"></i> Horario de atención: Lunes a Viernes de 9:00 a 19:00
+            </p>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <div class="footer-logo">OIVON</div>
+                <p style="color: var(--blanco-roto); margin-top: 1rem;">
+                    Automatización con IA para empresas que quieren crecer sin límites.
+                </p>
+                <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                    <a href="#" style="color: var(--blanco); font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+                    <a href="#" style="color: var(--blanco); font-size: 1.5rem;"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" style="color: var(--blanco); font-size: 1.5rem;"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Enlaces Rápidos</h3>
+                <a href="#inicio">Inicio</a>
+                <a href="#que-es">¿Qué es OIVON?</a>
+                <a href="#ejemplos">Ejemplos</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+            <div class="footer-links">
+                <h3>Recursos</h3>
+                <a href="#">Documentación</a>
+                <a href="#">Blog</a>
+                <a href="#">Tutoriales</a>
+                <a href="#">API</a>
+            </div>
+            <div class="footer-links">
+                <h3>Contacto</h3>
+                <a href="tel:606542761"><i class="fas fa-phone"></i> 606 54 27 61</a>
+                <a href="mailto:hola@oivon.ai"><i class="fas fa-envelope"></i> hola@oivon.ai</a>
+                <a href="#"><i class="fas fa-map-marker-alt"></i> España</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2024 OIVON. Todos los derechos reservados.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem; color: rgba(255, 255, 255, 0.5);">
+                Desarrollado con ❤️ por Aarón y Miguel
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Particles Background
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#FFD700" },
+                shape: { type: "circle" },
+                opacity: { value: 0.3, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#FFD700",
+                    opacity: 0.1,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" }
+                }
+            }
+        });
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animate on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements
+        document.querySelectorAll('.team-member, .example-card, .about-visual').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+        
+        // Node connections animation
+        function animateNodes() {
+            const nodes = document.querySelectorAll('.node');
+            nodes.forEach((node, index) => {
+                setTimeout(() => {
+                    node.style.transform = node.style.transform + ' scale(1.2)';
+                    setTimeout(() => {
+                        node.style.transform = node.style.transform.replace(' scale(1.2)', '');
+                    }, 300);
+                }, index * 500);
+            });
+        }
+        
+        // Animate nodes every 5 seconds
+        setInterval(animateNodes, 5000);
+        
+        // WhatsApp click tracking
+        document.querySelectorAll('.btn-whatsapp, .btn-primary').forEach(btn => {
+            if (btn.href && btn.href.includes('whatsapp')) {
+                btn.addEventListener('click', function() {
+                    console.log('WhatsApp contact initiated');
+                    // Here you can add analytics tracking
+                });
+            }
+        });
+    </script>
+</body>
+</html>
